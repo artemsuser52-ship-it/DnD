@@ -1,0 +1,6 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.example.myapp" version="1.0.0" xmlns="http://w3.org">
+    <name>My HTML App</name>
+    <description>D&D лист персонажа</description>
+    <content src="index.html" />
+</widget>

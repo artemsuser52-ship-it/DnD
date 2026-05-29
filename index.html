@@ -1,0 +1,2030 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⚔️ D&D 5e - Лист персонажа</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #8b4513;
+      --primary-dark: #5c2e0f;
+      --primary-light: #d2691e;
+      --bg-main: #f5f1e8;
+      --bg-secondary: #fff9f0;
+      --bg-dark: #2d2520;
+      --border: #c9a86a;
+      --shadow: rgba(0, 0, 0, 0.15);
+      --text: #2e241b;
+      --text-light: #5c4a34;
+      --accent: #cd7f32;
+      --success: #28a745;
+      --danger: #dc3545;
+      --warning: #ffc107;
+      --info: #17a2b8;
+    }
+
+    /* Dark Theme */
+    body.dark-theme {
+      --primary: #cd7f32;
+      --primary-dark: #b87333;
+      --primary-light: #daa520;
+      --bg-main: #1a1a1a;
+      --bg-secondary: #2d2d2d;
+      --bg-dark: #0d0d0d;
+      --border: #4a4a4a;
+      --shadow: rgba(0, 0, 0, 0.5);
+      --text: #e0e0e0;
+      --text-light: #b0b0b0;
+      --accent: #ffa500;
+    }
+
+    /* Blue Theme */
+    body.blue-theme {
+      --primary: #2c5282;
+      --primary-dark: #1a365d;
+      --primary-light: #4299e1;
+      --bg-main: #ebf8ff;
+      --bg-secondary: #bee3f8;
+      --bg-dark: #2a4365;
+      --border: #4299e1;
+      --text: #1a202c;
+      --text-light: #4a5568;
+      --accent: #3182ce;
+    }
+
+    /* Green Theme */
+    body.green-theme {
+      --primary: #276749;
+      --primary-dark: #22543d;
+      --primary-light: #48bb78;
+      --bg-main: #f0fff4;
+      --bg-secondary: #c6f6d5;
+      --bg-dark: #1c4532;
+      --border: #48bb78;
+      --text: #1a202c;
+      --text-light: #4a5568;
+      --accent: #38a169;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, var(--bg-dark) 0%, #3a3028 100%);
+      min-height: 100vh;
+      color: var(--text);
+      transition: all 0.3s ease;
+    }
+
+    /* === AUTH SCREEN === */
+    .auth-screen {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 1rem;
+    }
+
+    .auth-container {
+      background: var(--bg-main);
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      max-width: 450px;
+      width: 100%;
+      padding: 2.5rem;
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .auth-header i {
+      font-size: 4rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .auth-header h1 {
+      font-size: 1.8rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 0.8rem;
+      background: var(--bg-secondary);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      color: var(--text);
+    }
+
+    .auth-tab.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .auth-form {
+      display: none;
+    }
+
+    .auth-form.active {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-light);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.8rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: all 0.3s;
+      font-family: inherit;
+      background: var(--bg-secondary);
+      color: var(--text);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .btn {
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+
+    .btn-secondary {
+      background: var(--bg-secondary);
+      color: var(--text);
+      border: 2px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-main);
+      border-color: var(--primary);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+    }
+
+    .btn-success:hover {
+      background: #218838;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #c82333;
+    }
+
+    .btn-info {
+      background: var(--info);
+      color: white;
+    }
+
+    .btn-info:hover {
+      background: #138496;
+    }
+
+    .btn-warning {
+      background: var(--warning);
+      color: var(--text);
+    }
+
+    .btn-warning:hover {
+      background: #e0a800;
+    }
+
+    .btn-sm {
+      padding: 0.4rem 0.8rem;
+      font-size: 0.85rem;
+    }
+
+    /* === MAIN APP === */
+    .app-container {
+      display: none;
+      max-width: 1400px;
+      margin: 1rem auto;
+      background: var(--bg-main);
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+    }
+
+    .app-container.active {
+      display: block;
+    }
+
+    /* === HEADER === */
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .header-left h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .character-name-display {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    .header-right {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .user-info {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+
+    .mode-toggle {
+      display: flex;
+      gap: 0.3rem;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 0.3rem;
+      border-radius: 25px;
+    }
+
+    .mode-btn {
+      padding: 0.5rem 1rem;
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.7);
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .mode-btn:hover {
+      color: white;
+    }
+
+    .mode-btn.active {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--primary);
+    }
+
+    /* === NAVIGATION === */
+    .nav-tabs {
+      display: flex;
+      background: var(--primary-dark);
+      overflow-x: auto;
+      border-bottom: 3px solid var(--border);
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .nav-tabs::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 3px;
+    }
+
+    .nav-tab {
+      flex: 1;
+      min-width: 110px;
+      padding: 0.9rem 0.8rem;
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+
+    .nav-tab.active {
+      background: var(--bg-main);
+      color: var(--primary);
+      border-bottom-color: var(--accent);
+    }
+
+    .nav-tab[data-mode]:not([data-mode=""]) {
+      display: none;
+    }
+
+    .nav-tab[data-mode="edit"].show-edit,
+    .nav-tab[data-mode="play"].show-play,
+    .nav-tab[data-mode=""].show-edit,
+    .nav-tab[data-mode=""].show-play {
+      display: block;
+    }
+
+    /* === PAGE CONTENT === */
+    .page-content {
+      padding: 2rem;
+      min-height: 500px;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.4s ease-in-out;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 3px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* === ABILITIES === */
+    .abilities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .ability-card {
+      background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-main) 100%);
+      border: 2px solid var(--border);
+      border-radius: 15px;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 0 4px 10px var(--shadow);
+      transition: transform 0.3s;
+    }
+
+    .ability-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .ability-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .ability-modifier {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .ability-input {
+      width: 80px;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 0.5rem auto;
+    }
+
+    /* === SKILLS === */
+    .skills-section {
+      background: var(--bg-secondary);
+      border-radius: 15px;
+      padding: 1.5rem;
+      border: 2px solid var(--border);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 0.7rem;
+    }
+
+    .skill-item {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.5rem;
+      background: var(--bg-main);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+
+    .skill-item:hover {
+      box-shadow: 0 2px 8px var(--shadow);
+    }
+
+    .skill-checkbox {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      accent-color: var(--primary);
+    }
+
+    .skill-name {
+      flex: 1;
+      font-weight: 500;
+    }
+
+    .skill-bonus {
+      font-weight: 700;
+      color: var(--primary);
+      min-width: 35px;
+      text-align: right;
+    }
+
+    /* === COMBAT STATS === */
+    .combat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-light);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .stat-input {
+      width: 100%;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    /* === HP BAR === */
+    .hp-container {
+      margin-bottom: 1.5rem;
+    }
+
+    .hp-bar-wrapper {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border);
+      border-radius: 15px;
+      padding: 1rem;
+    }
+
+    .hp-display {
+      text-align: center;
+      margin-bottom: 0.5rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .hp-bar {
+      height: 30px;
+      background: #e0e0e0;
+      border-radius: 15px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 1rem;
+    }
+
+    .hp-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #dc3545, #28a745);
+      transition: width 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+    }
+
+    .hp-controls {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hp-input {
+      width: 80px;
+      text-align: center;
+      padding: 0.5rem;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-main);
+      color: var(--text);
+    }
+
+    /* === FILTERS === */
+    .filters-bar {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filter-group {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .filter-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-light);
+      margin-bottom: 0.3rem;
+    }
+
+    .filter-group select,
+    .filter-group input {
+      width: 100%;
+      padding: 0.6rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-secondary);
+      color: var(--text);
+    }
+
+    /* === CATALOG GRID === */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .catalog-item {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border);
+      border-radius: 15px;
+      padding: 1.5rem;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .catalog-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px var(--shadow);
+    }
+
+    .catalog-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 1rem;
+      gap: 1rem;
+    }
+
+    .catalog-item-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      flex: 1;
+    }
+
+    .catalog-item-badge {
+      background: var(--accent);
+      color: white;
+      padding: 0.3rem 0.8rem;
+      border-radius: 15px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .catalog-item-rarity {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .rarity-common { background: #95a5a6; color: white; }
+    .rarity-uncommon { background: #1abc9c; color: white; }
+    .rarity-rare { background: #3498db; color: white; }
+    .rarity-very-rare { background: #9b59b6; color: white; }
+    .rarity-legendary { background: #e74c3c; color: white; }
+
+    .catalog-item-desc {
+      color: var(--text);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .catalog-item-stats {
+      background: rgba(0, 0, 0, 0.05);
+      padding: 0.8rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .catalog-item-price {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--warning);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .catalog-item-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    /* === SPELL CARD === */
+    .spell-card {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border);
+      border-radius: 15px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      transition: all 0.3s;
+    }
+
+    .spell-card:hover {
+      box-shadow: 0 8px 20px var(--shadow);
+    }
+
+    .spell-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 1rem;
+    }
+
+    .spell-name {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.3rem;
+    }
+
+    .spell-level {
+      background: var(--accent);
+      color: white;
+      padding: 0.3rem 0.8rem;
+      border-radius: 15px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .spell-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+      padding: 1rem;
+      background: rgba(0, 0, 0, 0.05);
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .spell-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .spell-meta-label {
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    .spell-desc {
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    /* === SHOP === */
+    .shop-categories {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .category-btn {
+      padding: 0.7rem 1.3rem;
+      background: var(--bg-secondary);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .category-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* === LIST CONTAINER === */
+    .list-container {
+      background: var(--bg-secondary);
+      border-radius: 15px;
+      padding: 1.5rem;
+      border: 2px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .item-list {
+      list-style: none;
+      margin-bottom: 1rem;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .item-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 1rem;
+      background: var(--bg-main);
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+      border: 1px solid var(--border);
+    }
+
+    .add-item-form {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .add-item-form input,
+    .add-item-form select {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    /* === CURRENCY === */
+    .currency-display {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .currency-item {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border);
+      padding: 1rem 1.5rem;
+      border-radius: 15px;
+      text-align: center;
+      min-width: 120px;
+      transition: all 0.3s;
+    }
+
+    .currency-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px var(--shadow);
+    }
+
+    .currency-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .currency-label {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      text-transform: uppercase;
+      margin-top: 0.3rem;
+    }
+
+    /* === DICE ROLLER === */
+    .dice-roller {
+      background: linear-gradient(135deg, var(--primary-light), var(--primary));
+      color: white;
+      border-radius: 15px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 8px 20px var(--shadow);
+    }
+
+    .dice-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .dice-btn {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid white;
+      padding: 0.8rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .dice-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.05);
+    }
+
+    .dice-result {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 1.5rem;
+      border-radius: 10px;
+      text-align: center;
+      margin-top: 1rem;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .dice-history {
+      background: rgba(0, 0, 0, 0.2);
+      padding: 1rem;
+      border-radius: 10px;
+      margin-top: 1rem;
+      max-height: 200px;
+      overflow-y: auto;
+      font-size: 0.9rem;
+    }
+
+    .dice-history-item {
+      padding: 0.3rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* === SETTINGS === */
+    .settings-section {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .settings-section h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .theme-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .theme-btn {
+      padding: 1rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-align: center;
+      font-weight: 600;
+      background: var(--bg-main);
+      color: var(--text);
+    }
+
+    .theme-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+
+    .theme-btn.active {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: white;
+    }
+
+    .theme-preview {
+      width: 100%;
+      height: 30px;
+      border-radius: 5px;
+      margin-bottom: 0.5rem;
+    }
+
+    /* === ACTION BAR === */
+    .action-bar {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      padding: 1.5rem;
+      background: var(--bg-secondary);
+      border-top: 2px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    /* === NOTES === */
+    .notes-area {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .notes-area h3 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    /* === QUICK STATS === */
+    .quick-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .quick-stat {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .quick-stat-label {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+
+    .quick-stat-value {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* === DISABLED STATE === */
+    input:disabled, select:disabled, textarea:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .page-content {
+        padding: 1rem;
+      }
+
+      .nav-tab {
+        min-width: 90px;
+        padding: 0.8rem 0.5rem;
+        font-size: 0.75rem;
+      }
+
+      .abilities-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .catalog-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mode-toggle {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    /* === TAGS === */
+    .tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.8rem;
+    }
+
+    .tag {
+      background: var(--primary);
+      color: white;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .tag-type { background: #e74c3c; }
+    .tag-damage { background: #e67e22; }
+    .tag-property { background: #3498db; }
+  </style>
+</head>
+<body>
+
+<!-- === AUTH SCREEN === -->
+<div class="auth-screen" id="authScreen">
+  <div class="auth-container">
+    <div class="auth-header">
+      <i class="fa-solid fa-dragon"></i>
+      <h1>D&D 5e Character Sheet</h1>
+      <p style="color: var(--text-light);">Создайте персонажа для приключений</p>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-auth-tab="login">
+        <i class="fa-solid fa-right-to-bracket"></i> Вход
+      </button>
+      <button class="auth-tab" data-auth-tab="register">
+        <i class="fa-solid fa-user-plus"></i> Регистрация
+      </button>
+    </div>
+
+    <form class="auth-form active" id="loginForm">
+      <div class="form-group">
+        <label><i class="fa-solid fa-user"></i> Имя пользователя</label>
+        <input type="text" id="loginUsername" required>
+      </div>
+      <div class="form-group">
+        <label><i class="fa-solid fa-lock"></i> Пароль</label>
+        <input type="password" id="loginPassword" required>
+      </div>
+      <button type="submit" class="btn btn-primary">
+        <i class="fa-solid fa-right-to-bracket"></i> Войти
+      </button>
+    </form>
+
+    <form class="auth-form" id="registerForm">
+      <div class="form-group">
+        <label><i class="fa-solid fa-user"></i> Имя пользователя</label>
+        <input type="text" id="regUsername" required minlength="3">
+      </div>
+      <div class="form-group">
+        <label><i class="fa-solid fa-envelope"></i> Email (необязательно)</label>
+        <input type="email" id="regEmail">
+      </div>
+      <div class="form-group">
+        <label><i class="fa-solid fa-lock"></i> Пароль</label>
+        <input type="password" id="regPassword" required minlength="4">
+      </div>
+      <div class="form-group">
+        <label><i class="fa-solid fa-lock"></i> Подтвердите пароль</label>
+        <input type="password" id="regPasswordConfirm" required>
+      </div>
+      <button type="submit" class="btn btn-primary">
+        <i class="fa-solid fa-user-plus"></i> Создать аккаунт
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- === MAIN APP === -->
+<div class="app-container" id="appContainer">
+  <div class="header">
+    <div class="header-left">
+      <h1><i class="fa-solid fa-scroll"></i> Лист персонажа D&D 5e</h1>
+      <div class="character-name-display" id="charNameDisplay">
+        <i class="fa-solid fa-user-shield"></i> Новый персонаж
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="mode-toggle">
+        <button class="mode-btn active" data-mode="edit">
+          <i class="fa-solid fa-pen-to-square"></i> Редактирование
+        </button>
+        <button class="mode-btn" data-mode="play">
+          <i class="fa-solid fa-gamepad"></i> Игра
+        </button>
+      </div>
+      <div class="user-info">
+        <i class="fa-solid fa-user-circle"></i> <span id="currentUser">Игрок</span>
+      </div>
+      <button class="btn btn-danger btn-sm" id="logoutBtn">
+        <i class="fa-solid fa-right-from-bracket"></i>
+      </button>
+    </div>
+  </div>
+
+  <nav class="nav-tabs" id="navTabs">
+    <!-- Edit Mode Tabs -->
+    <button class="nav-tab active show-edit" data-page="info" data-mode="edit">
+      <i class="fa-solid fa-id-card"></i> Инфо
+    </button>
+    <button class="nav-tab show-edit" data-page="abilities" data-mode="edit">
+      <i class="fa-solid fa-dumbbell"></i> Хар-ки
+    </button>
+    <button class="nav-tab show-edit" data-page="skills" data-mode="edit">
+      <i class="fa-solid fa-bullseye"></i> Навыки
+    </button>
+    <button class="nav-tab show-edit" data-page="combat-edit" data-mode="edit">
+      <i class="fa-solid fa-swords"></i> Бой
+    </button>
+    <button class="nav-tab show-edit" data-page="inventory" data-mode="edit">
+      <i class="fa-solid fa-bag-shopping"></i> Инвент.
+    </button>
+    <button class="nav-tab show-edit" data-page="spells-edit" data-mode="edit">
+      <i class="fa-solid fa-wand-sparkles"></i> Закл.
+    </button>
+    <button class="nav-tab show-edit" data-page="notes" data-mode="edit">
+      <i class="fa-solid fa-book"></i> Заметки
+    </button>
+
+    <!-- Play Mode Tabs -->
+    <button class="nav-tab show-play" data-page="dashboard" data-mode="play">
+      <i class="fa-solid fa-gauge-high"></i> Панель
+    </button>
+    <button class="nav-tab show-play" data-page="combat" data-mode="play">
+      <i class="fa-solid fa-swords"></i> Бой
+    </button>
+    <button class="nav-tab show-play" data-page="dice" data-mode="play">
+      <i class="fa-solid fa-dice-d20"></i> Кости
+    </button>
+    <button class="nav-tab show-play" data-page="shop" data-mode="play">
+      <i class="fa-solid fa-store"></i> Магазин
+    </button>
+    <button class="nav-tab show-play" data-page="item-catalog" data-mode="play">
+      <i class="fa-solid fa-book-atlas"></i> Каталог предметов
+    </button>
+    <button class="nav-tab show-play" data-page="spell-catalog" data-mode="play">
+      <i class="fa-solid fa-book-sparkles"></i> Каталог заклинаний
+    </button>
+
+    <!-- Both Modes -->
+    <button class="nav-tab show-edit show-play" data-page="settings" data-mode="">
+      <i class="fa-solid fa-gear"></i> Настр.
+    </button>
+  </nav>
+
+  <div class="page-content">
+    
+    <!-- ========== EDIT MODE PAGES ========== -->
+    
+    <!-- PAGE: INFO -->
+    <div class="page active" id="page-info">
+      <h2 class="section-header">
+        <i class="fa-solid fa-circle-info"></i> Базовая информация
+      </h2>
+      <div class="form-grid">
+        <div class="form-group">
+          <label><i class="fa-solid fa-signature"></i> Имя персонажа</label>
+          <input type="text" id="charName" placeholder="Введите имя">
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-user"></i> Игрок</label>
+          <input type="text" id="playerName" placeholder="Ваше имя">
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-dna"></i> Раса</label>
+          <select id="raceSelect">
+            <option value="">— Выберите расу —</option>
+            <option>Человек</option>
+            <option>Эльф</option>
+            <option>Дварф</option>
+            <option>Халфлинг</option>
+            <option>Полуорк</option>
+            <option>Полуэльф</option>
+            <option>Гном</option>
+            <option>Драконорождённый</option>
+            <option>Тифлинг</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-hat-wizard"></i> Класс</label>
+          <select id="classSelect">
+            <option value="">— Выберите класс —</option>
+            <option>Варвар</option>
+            <option>Бард</option>
+            <option>Жрец</option>
+            <option>Друид</option>
+            <option>Воин</option>
+            <option>Монах</option>
+            <option>Паладин</option>
+            <option>Следопыт</option>
+            <option>Плут</option>
+            <option>Колдун</option>
+            <option>Волшебник</option>
+            <option>Чародей</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-chart-line"></i> Уровень</label>
+          <input type="number" id="level" value="1" min="1" max="20">
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-book-open"></i> Предыстория</label>
+          <select id="backgroundSelect">
+            <option value="">— Выберите —</option>
+            <option>Послушник</option>
+            <option>Шарлатан</option>
+            <option>Преступник</option>
+            <option>Артист</option>
+            <option>Народный герой</option>
+            <option>Гильдейский ремесленник</option>
+            <option>Отшельник</option>
+            <option>Дворянин</option>
+            <option>Чужеземец</option>
+            <option>Мудрец</option>
+            <option>Моряк</option>
+            <option>Солдат</option>
+            <option>Беспризорник</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-scale-balanced"></i> Мировоззрение</label>
+          <select id="alignment">
+            <option>Законно-добрый</option>
+            <option>Нейтрально-добрый</option>
+            <option>Хаотично-добрый</option>
+            <option>Законно-нейтральный</option>
+            <option selected>Истинно нейтральный</option>
+            <option>Хаотично-нейтральный</option>
+            <option>Законно-злой</option>
+            <option>Нейтрально-злой</option>
+            <option>Хаотично-злой</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-star"></i> Бонус мастерства</label>
+          <input type="text" id="profBonus" value="+2" readonly>
+        </div>
+      </div>
+
+      <h3 class="section-header" style="font-size: 1.2rem; margin-top: 2rem;">
+        <i class="fa-solid fa-user-tag"></i> Физические характеристики
+      </h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label><i class="fa-solid fa-calendar"></i> Возраст</label>
+          <input type="text" id="age" placeholder="25">
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-arrows-up-down"></i> Рост</label>
+          <input type="text" id="height" placeholder="180 см">
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-weight-scale"></i> Вес</label>
+          <input type="text" id="weight" placeholder="75 кг">
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-eye"></i> Цвет глаз</label>
+          <input type="text" id="eyeColor" placeholder="Карие">
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-paintbrush"></i> Цвет волос</label>
+          <input type="text" id="hairColor" placeholder="Чёрные">
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-palette"></i> Цвет кожи</label>
+          <input type="text" id="skinColor" placeholder="Светлая">
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: ABILITIES -->
+    <div class="page" id="page-abilities">
+      <h2 class="section-header">
+        <i class="fa-solid fa-dumbbell"></i> Характеристики
+      </h2>
+      <div class="abilities-grid" id="abilitiesContainer"></div>
+    </div>
+
+    <!-- PAGE: SKILLS -->
+    <div class="page" id="page-skills">
+      <h2 class="section-header">
+        <i class="fa-solid fa-bullseye"></i> Навыки и владения
+      </h2>
+      <div class="skills-section">
+        <div class="skills-grid" id="skillsContainer"></div>
+      </div>
+    </div>
+
+    <!-- PAGE: COMBAT EDIT -->
+    <div class="page" id="page-combat-edit">
+      <h2 class="section-header">
+        <i class="fa-solid fa-swords"></i> Боевые параметры
+      </h2>
+      <div class="combat-grid">
+        <div class="stat-card">
+          <div class="stat-label"><i class="fa-solid fa-shield"></i> Класс доспеха</div>
+          <input type="number" class="stat-input" id="ac" value="10" min="0">
+        </div>
+        <div class="stat-card">
+          <div class="stat-label"><i class="fa-solid fa-bolt"></i> Инициатива</div>
+          <div class="stat-value" id="initiative">+0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label"><i class="fa-solid fa-person-running"></i> Скорость</div>
+          <input type="number" class="stat-input" id="speed" value="30" min="0">
+        </div>
+        <div class="stat-card">
+          <div class="stat-label"><i class="fa-solid fa-heart"></i> Макс. хиты</div>
+          <input type="number" class="stat-input" id="maxHp" value="10" min="1">
+        </div>
+        <div class="stat-card">
+          <div class="stat-label"><i class="fa-solid fa-heart-pulse"></i> Начальные хиты</div>
+          <input type="number" class="stat-input" id="currentHp" value="10" min="0">
+        </div>
+        <div class="stat-card">
+          <div class="stat-label"><i class="fa-solid fa-heart-circle-plus"></i> Временные хиты</div>
+          <input type="number" class="stat-input" id="tempHp" value="0" min="0">
+        </div>
+      </div>
+      
+      <h3 class="section-header" style="margin-top: 2rem; font-size: 1.2rem;">
+        <i class="fa-solid fa-dice"></i> Кости хитов
+      </h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Тип кости</label>
+          <select id="hitDice">
+            <option>d6</option>
+            <option>d8</option>
+            <option selected>d10</option>
+            <option>d12</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Всего костей</label>
+          <input type="number" id="hitDiceTotal" value="1" min="1">
+        </div>
+        <div class="form-group">
+          <label>Использовано</label>
+          <input type="number" id="hitDiceUsed" value="0" min="0">
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: INVENTORY -->
+    <div class="page" id="page-inventory">
+      <h2 class="section-header">
+        <i class="fa-solid fa-bag-shopping"></i> Инвентарь
+      </h2>
+      
+      <div class="form-grid" style="margin-bottom: 1.5rem;">
+        <div class="form-group">
+          <label><i class="fa-solid fa-gem"></i> Платина</label>
+          <input type="number" id="platinum" value="0" min="0">
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-coins"></i> Золото</label>
+          <input type="number" id="gold" value="0" min="0">
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-circle"></i> Серебро</label>
+          <input type="number" id="silver" value="0" min="0">
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-circle"></i> Медь</label>
+          <input type="number" id="copper" value="0" min="0">
+        </div>
+      </div>
+
+      <div class="list-container">
+        <h3 style="margin-bottom: 1rem; color: var(--primary);">
+          <i class="fa-solid fa-box"></i> Предметы
+        </h3>
+        <ul class="item-list" id="inventoryList"></ul>
+        <div class="add-item-form">
+          <input type="text" id="newItemName" placeholder="Название предмета">
+          <input type="number" id="newItemQty" placeholder="Кол-во" value="1" min="1" style="max-width: 100px;">
+          <button class="btn btn-primary" id="addItemBtn">
+            <i class="fa-solid fa-plus"></i> Добавить
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: SPELLS EDIT -->
+    <div class="page" id="page-spells-edit">
+      <h2 class="section-header">
+        <i class="fa-solid fa-wand-sparkles"></i> Заклинания персонажа
+      </h2>
+      
+      <div class="combat-grid" style="margin-bottom: 1.5rem;">
+        <div class="stat-card">
+          <div class="stat-label"><i class="fa-solid fa-hat-wizard"></i> Базовая хар-ка</div>
+          <select id="spellcastingAbility" style="font-size: 1rem; padding: 0.5rem; border: 2px solid var(--border); border-radius: 8px;">
+            <option value="int">Интеллект</option>
+            <option value="wis">Мудрость</option>
+            <option value="cha">Харизма</option>
+          </select>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label"><i class="fa-solid fa-shield-halved"></i> СЛ спасброска</div>
+          <div class="stat-value" id="spellSaveDC">13</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label"><i class="fa-solid fa-bullseye"></i> Бонус атаки</div>
+          <div class="stat-value" id="spellAttackBonus">+5</div>
+        </div>
+      </div>
+
+      <div class="list-container">
+        <h3 style="margin-bottom: 1rem; color: var(--primary);">
+          <i class="fa-solid fa-book-bookmark"></i> Известные заклинания
+        </h3>
+        <ul class="item-list" id="spellsList"></ul>
+        <div class="add-item-form">
+          <input type="text" id="newSpellName" placeholder="Название заклинания">
+          <select id="newSpellLevel" style="max-width: 120px;">
+            <option value="Заговор">Заговор</option>
+            <option value="1">1 уровень</option>
+            <option value="2">2 уровень</option>
+            <option value="3">3 уровень</option>
+            <option value="4">4 уровень</option>
+            <option value="5">5 уровень</option>
+            <option value="6">6 уровень</option>
+            <option value="7">7 уровень</option>
+            <option value="8">8 уровень</option>
+            <option value="9">9 уровень</option>
+          </select>
+          <button class="btn btn-primary" id="addSpellBtn">
+            <i class="fa-solid fa-plus"></i> Добавить
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: NOTES -->
+    <div class="page" id="page-notes">
+      <h2 class="section-header">
+        <i class="fa-solid fa-book"></i> Заметки и особенности
+      </h2>
+      
+      <div class="notes-area">
+        <h3><i class="fa-solid fa-theater-masks"></i> Черты характера</h3>
+        <textarea id="personalityTraits" placeholder="Опишите особенности личности персонажа..."></textarea>
+      </div>
+
+      <div class="notes-area">
+        <h3><i class="fa-solid fa-gem"></i> Идеалы</h3>
+        <textarea id="ideals" placeholder="Во что верит ваш персонаж?"></textarea>
+      </div>
+
+      <div class="notes-area">
+        <h3><i class="fa-solid fa-link"></i> Привязанности</h3>
+        <textarea id="bonds" placeholder="Что важно для персонажа?"></textarea>
+      </div>
+
+      <div class="notes-area">
+        <h3><i class="fa-solid fa-triangle-exclamation"></i> Слабости</h3>
+        <textarea id="flaws" placeholder="Недостатки персонажа..."></textarea>
+      </div>
+
+      <div class="notes-area">
+        <h3><i class="fa-solid fa-pencil"></i> Дополнительные заметки</h3>
+        <textarea id="additionalNotes" placeholder="Прочие заметки..." style="min-height: 150px;"></textarea>
+      </div>
+    </div>
+
+    <!-- ========== PLAY MODE PAGES ========== -->
+
+    <!-- PAGE: DASHBOARD -->
+    <div class="page" id="page-dashboard">
+      <h2 class="section-header">
+        <i class="fa-solid fa-gauge-high"></i> Панель управления
+      </h2>
+
+      <div class="quick-stats">
+        <div class="quick-stat">
+          <div class="quick-stat-label">Уровень</div>
+          <div class="quick-stat-value" id="dashLevel">1</div>
+        </div>
+        <div class="quick-stat">
+          <div class="quick-stat-label">КД</div>
+          <div class="quick-stat-value" id="dashAC">10</div>
+        </div>
+        <div class="quick-stat">
+          <div class="quick-stat-label">Инициатива</div>
+          <div class="quick-stat-value" id="dashInitiative">+0</div>
+        </div>
+        <div class="quick-stat">
+          <div class="quick-stat-label">Скорость</div>
+          <div class="quick-stat-value" id="dashSpeed">30</div>
+        </div>
+        <div class="quick-stat">
+          <div class="quick-stat-label">Бонус мастерства</div>
+          <div class="quick-stat-value" id="dashProf">+2</div>
+        </div>
+      </div>
+
+      <div class="currency-display">
+        <div class="currency-item">
+          <div class="currency-value">
+            <i class="fa-solid fa-gem" style="color: #9b59b6;"></i>
+            <span id="displayPlatinum">0</span>
+          </div>
+          <div class="currency-label">Платина</div>
+        </div>
+        <div class="currency-item">
+          <div class="currency-value">
+            <i class="fa-solid fa-coins" style="color: #f39c12;"></i>
+            <span id="displayGold">0</span>
+          </div>
+          <div class="currency-label">Золото</div>
+        </div>
+        <div class="currency-item">
+          <div class="currency-value">
+            <i class="fa-solid fa-circle" style="color: #95a5a6;"></i>
+            <span id="displaySilver">0</span>
+          </div>
+          <div class="currency-label">Серебро</div>
+        </div>
+        <div class="currency-item">
+          <div class="currency-value">
+            <i class="fa-solid fa-circle" style="color: #d35400;"></i>
+            <span id="displayCopper">0</span>
+          </div>
+          <div class="currency-label">Медь</div>
+        </div>
+      </div>
+
+      <div class="list-container">
+        <h3 style="margin-bottom: 1rem; color: var(--primary);">
+          <i class="fa-solid fa-box"></i> Инвентарь (просмотр)
+        </h3>
+        <ul class="item-list" id="inventoryListPlay"></ul>
+      </div>
+
+      <div class="list-container">
+        <h3 style="margin-bottom: 1rem; color: var(--primary);">
+          <i class="fa-solid fa-wand-sparkles"></i> Заклинания (просмотр)
+        </h3>
+        <ul class="item-list" id="spellsListPlay"></ul>
+      </div>
+    </div>
+
+    <!-- PAGE: COMBAT -->
+    <div class="page" id="page-combat">
+      <h2 class="section-header">
+        <i class="fa-solid fa-swords"></i> Боевой режим
+      </h2>
+
+      <div class="hp-container">
+        <div class="hp-bar-wrapper">
+          <div class="hp-display">
+            <i class="fa-solid fa-heart"></i> 
+            <span id="hpDisplay">10 / 10</span>
+          </div>
+          <div class="hp-bar">
+            <div class="hp-bar-fill" id="hpBarFill" style="width: 100%;">
+              100%
+            </div>
+          </div>
+          <div class="hp-controls">
+            <input type="number" class="hp-input" id="hpChangeInput" placeholder="0" min="0">
+            <button class="btn btn-success btn-sm" id="healBtn">
+              <i class="fa-solid fa-plus"></i> Лечение
+            </button>
+            <button class="btn btn-danger btn-sm" id="damageBtn">
+              <i class="fa-solid fa-minus"></i> Урон
+            </button>
+            <button class="btn btn-warning btn-sm" id="tempHpBtn">
+              <i class="fa-solid fa-shield"></i> Врем. ОЗ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="combat-grid">
+        <div class="stat-card">
+          <div class="stat-label"><i class="fa-solid fa-shield"></i> Класс доспеха</div>
+          <div class="stat-value" id="combatAC">10</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label"><i class="fa-solid fa-bolt"></i> Инициатива</div>
+          <div class="stat-value" id="combatInitiative">+0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label"><i class="fa-solid fa-person-running"></i> Скорость</div>
+          <div class="stat-value" id="combatSpeed">30</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label"><i class="fa-solid fa-heart-circle-plus"></i> Временные ОЗ</div>
+          <div class="stat-value" id="combatTempHp">0</div>
+        </div>
+      </div>
+
+      <h3 class="section-header" style="font-size: 1.2rem; margin-top: 2rem;">
+        <i class="fa-solid fa-dice"></i> Кости хитов
+      </h3>
+      <div class="combat-grid">
+        <div class="stat-card">
+          <div class="stat-label">Доступно</div>
+          <div class="stat-value" id="hitDiceAvailable">1</div>
+        </div>
+        <div class="stat-card" style="grid-column: span 2;">
+          <div class="stat-label">Использовать кость хитов</div>
+          <button class="btn btn-success" id="useHitDiceBtn" style="width: 100%; margin-top: 0.5rem;">
+            <i class="fa-solid fa-dice"></i> Бросить <span id="hitDiceType">d10</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: DICE -->
+    <div class="page" id="page-dice">
+      <h2 class="section-header">
+        <i class="fa-solid fa-dice-d20"></i> Бросок костей
+      </h2>
+      
+      <div class="dice-roller">
+        <h3 style="margin-bottom: 1rem;">
+          <i class="fa-solid fa-dice"></i> Выберите кость
+        </h3>
+        <div class="dice-buttons">
+          <button class="dice-btn" data-dice="4">
+            <i class="fa-solid fa-dice-d6"></i> d4
+          </button>
+          <button class="dice-btn" data-dice="6">
+            <i class="fa-solid fa-dice-d6"></i> d6
+          </button>
+          <button class="dice-btn" data-dice="8">
+            <i class="fa-solid fa-dice-d6"></i> d8
+          </button>
+          <button class="dice-btn" data-dice="10">
+            <i class="fa-solid fa-dice-d6"></i> d10
+          </button>
+          <button class="dice-btn" data-dice="12">
+            <i class="fa-solid fa-dice-d6"></i> d12
+          </button>
+          <button class="dice-btn" data-dice="20">
+            <i class="fa-solid fa-dice-d20"></i> d20
+          </button>
+          <button class="dice-btn" data-dice="100">
+            <i class="fa-solid fa-percent"></i> d100
+          </button>
+        </div>
+
+        <div style="display: flex; gap: 0.5rem; margin: 1rem 0; flex-wrap: wrap;">
+          <input type="number" id="diceCount" value="1" min="1" max="20" 
+                 style="width: 80px; padding: 0.5rem; border-radius: 8px; border: 2px solid white;">
+          <input type="number" id="diceModifier" value="0" 
+                 placeholder="+/-" style="width: 80px; padding: 0.5rem; border-radius: 8px; border: 2px solid white;">
+          <button class="btn btn-secondary" id="clearDiceBtn">
+            <i class="fa-solid fa-eraser"></i> Очистить
+          </button>
+        </div>
+
+        <div class="dice-result" id="diceResult">
+          <i class="fa-solid fa-dice-d20"></i> Сделайте бросок
+        </div>
+
+        <div class="dice-history" id="diceHistory">
+          <strong><i class="fa-solid fa-clock-rotate-left"></i> История бросков:</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: SHOP -->
+    <div class="page" id="page-shop">
+      <h2 class="section-header">
+        <i class="fa-solid fa-store"></i> Магазин
+      </h2>
+
+      <div class="currency-display" style="margin-bottom: 1.5rem;">
+        <div class="currency-item">
+          <div class="currency-value">
+            <i class="fa-solid fa-coins" style="color: #f39c12;"></i>
+            <span id="shopGoldDisplay">0</span>
+          </div>
+          <div class="currency-label">Ваше золото</div>
+        </div>
+      </div>
+
+      <div class="shop-categories">
+        <button class="category-btn active" data-category="all">
+          <i class="fa-solid fa-list"></i> Всё
+        </button>
+        <button class="category-btn" data-category="weapons">
+          <i class="fa-solid fa-sword"></i> Оружие
+        </button>
+        <button class="category-btn" data-category="armor">
+          <i class="fa-solid fa-shield-halved"></i> Доспехи
+        </button>
+        <button class="category-btn" data-category="potions">
+          <i class="fa-solid fa-flask"></i> Зелья
+        </button>
+        <button class="category-btn" data-category="tools">
+          <i class="fa-solid fa-wrench"></i> Инструменты
+        </button>
+        <button class="category-btn" data-category="misc">
+          <i class="fa-solid fa-box"></i> Разное
+        </button>
+      </div>
+
+      <div class="catalog-grid" id="shopItems"></div>
+    </div>
+
+    <!-- PAGE: ITEM CATALOG -->
+    <div class="page" id="page-item-catalog">
+      <h2 class="section-header">
+        <i class="fa-solid fa-book-atlas"></i> Каталог предметов
+      </h2>
+
+      <div class="filters-bar">
+        <div class="filter-group">
+          <label>Категория</label>
+          <select id="itemCategoryFilter">
+            <option value="all">Все категории</option>
+            <option value="weapons">Оружие</option>
+            <option value="armor">Доспехи</option>
+            <option value="potions">Зелья</option>
+            <option value="magic-items">Магические предметы</option>
+            <option value="tools">Инструменты</option>
+            <option value="misc">Разное</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Редкость</label>
+          <select id="itemRarityFilter">
+            <option value="all">Все</option>
+            <option value="common">Обычный</option>
+            <option value="uncommon">Необычный</option>
+            <option value="rare">Редкий</option>
+            <option value="very-rare">Очень редкий</option>
+            <option value="legendary">Легендарный</option>
+          </select>
+        </div>
+
+        <div class="filter-group" style="flex: 2;">
+          <label>Поиск</label>
+          <input type="text" id="itemSearchInput" placeholder="🔍 Название предмета...">
+        </div>
+      </div>
+
+      <div class="catalog-grid" id="itemCatalogContainer"></div>
+    </div>
+
+    <!-- PAGE: SPELL CATALOG -->
+    <div class="page" id="page-spell-catalog">
+      <h2 class="section-header">
+        <i class="fa-solid fa-book-sparkles"></i> Каталог заклинаний
+      </h2>
+
+      <div class="filters-bar">
+        <div class="filter-group">
+          <label>Уровень</label>
+          <select id="spellLevelFilter">
+            <option value="all">Все уровни</option>
+            <option value="0">Заговоры</option>
+            <option value="1">1 уровень</option>
+            <option value="2">2 уровень</option>
+            <option value="3">3 уровень</option>
+            <option value="4">4 уровень</option>
+            <option value="5">5 уровень</option>
+            <option value="6">6 уровень</option>
+            <option value="7">7 уровень</option>
+            <option value="8">8 уровень</option>
+            <option value="9">9 уровень</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Школа магии</label>
+          <select id="spellSchoolFilter">
+            <option value="all">Все школы</option>
+            <option value="Воплощение">Воплощение</option>
+            <option value="Вызов">Вызов</option>
+            <option value="Иллюзия">Иллюзия</option>
+            <option value="Некромантия">Некромантия</option>
+            <option value="Ограждение">Ограждение</option>
+            <option value="Преобразование">Преобразование</option>
+            <option value="Прорицание">Прорицание</option>
+            <option value="Очарование">Очарование</option>
+          </select>
+        </div>
+
+        <div class="filter-group" style="flex: 2;">
+          <label>Поиск</label>
+          <input type="text" id="spellSearchInput" placeholder="🔍 Название заклинания...">
+        </div>
+      </div>
+
+      <div id="spellCatalogContainer"></div>
+    </div>
+
+    <!-- PAGE: SETTINGS -->
+    <div class="page" id="page-settings">
+      <h2 class="section-header">
+        <i class="fa-solid fa-gear"></i> Настройки
+      </h2>
+
+      <div class="settings-section">
+        <h3><i class="fa-solid fa-palette"></i> Тема интерфейса</h3>
+        <div class="theme-buttons">
+          <button class="theme-btn active" data-theme="default">
+            <div class="theme-preview" style="background: linear-gradient(90deg, #8b4513, #f5f1e8);"></div>
+            <i class="fa-solid fa-scroll"></i> Классическая
+          </button>
+          <button class="theme-btn" data-theme="dark">
+            <div class="theme-preview" style="background: linear-gradient(90deg, #1a1a1a, #cd7f32);"></div>
+            <i class="fa-solid fa-moon"></i> Тёмная
+          </button>
+          <button class="theme-btn" data-theme="blue">
+            <div class="theme-preview" style="background: linear-gradient(90deg, #2c5282, #ebf8ff);"></div>
+            <i class="fa-solid fa-water"></i> Синяя
+          </button>
+          <button class="theme-btn" data-theme="green">
+            <div class="theme-preview" style="background: linear-gradient(90deg, #276749, #f0fff4);"></div>
+            <i class="fa-solid fa-leaf"></i> Зелёная
+          </button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3><i class="fa-solid fa-file-export"></i> Экспорт / Импорт</h3>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <button class="btn btn-info" id="exportJsonBtn">
+            <i class="fa-solid fa-download"></i> Экспорт JSON
+          </button>
+          <button class="btn btn-info" id="importJsonBtn">
+            <i class="fa-solid fa-upload"></i> Импорт JSON
+          </button>
+          <button class="btn btn-secondary" id="printBtn">
+            <i class="fa-solid fa-print"></i> Печать листа
+          </button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3><i class="fa-solid fa-database"></i> Управление данными</h3>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <button class="btn btn-primary" id="saveCharBtn">
+            <i class="fa-solid fa-floppy-disk"></i> Сохранить персонажа
+          </button>
+          <button class="btn btn-secondary" id="loadCharBtn">
+            <i class="fa-solid fa-folder-open"></i> Загрузить персонажа
+          </button>
+          <button class="btn btn-warning" id="newCharBtn">
+            <i class="fa-solid fa-file-circle-plus"></i> Новый персонаж
+          </button>
+          <button class="btn btn-danger" id="deleteCharBtn">
+            <i class="fa-solid fa-trash"></i> Удалить персонажа
+          </button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3><i class="fa-solid fa-info-circle"></i> О приложении</h3>
+        <p style="color: var(--text-light); line-height: 1.6;">
+          <strong>D&D 5e Character Sheet</strong><br>
+          Версия: 3.0<br>
+          Интерактивный лист персонажа для Dungeons & Dragons 5-й редакции<br>
+          <br>
+          <i class="fa-solid fa-code"></i> Разработано с использованием HTML, CSS, JavaScript<br>
+          <i class="fa-solid fa-icons"></i> Иконки: Font Awesome 6.4.0<br>
+          <i class="fa-solid fa-save"></i> Данные сохраняются локально в браузере
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="action-bar" id="actionBar">
+    <button class="btn btn-primary" id="quickSaveBtn">
+      <i class="fa-solid fa-floppy-disk"></i> Быстрое сохранение
+    </button>
+  </div>
+</div>
+
+<input type="file" id="importFile" accept=".json" style="display: none;">
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
